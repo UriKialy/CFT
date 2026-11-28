@@ -1,0 +1,15 @@
+# Tested with Python 3.12, CUDA 12.4, one RTX 4090 (48 GB)
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.52.4   # >=4.52: Gemma-3 layout (model.model.language_model), DINOv2-with-registers; <5: ViT module names
+numpy==1.26.4
+pillow
+scipy
+pandas
+tqdm
+gdown>=5
+datasets==3.1.0         # FGVC: Stanford Dogs/Cars from the HuggingFace hub
+pyarrow==17.0.0         # works with numpy 1.26 (newer pyarrow wheels need numpy 2)
+huggingface-hub==0.30.2 # transformers 4.52.4 needs >=0.30, <1.0
+fsspec<=2024.9.0        # datasets 3.1.0 bound
+kaggle        # CBIS-DDSM download
