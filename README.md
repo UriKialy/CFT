@@ -1,6 +1,12 @@
 # CFT: Circuit Fine-Tuning
 
-This branch holds only the CFT code: training plus the data setup for these settings.
+Official implementation of **[Adaptation Circuits for Compute-Efficient Fine-Tuning](https://arxiv.org/abs/2608.08336)**  
+*Uri Z. Kialy, Gil Ben-Artzi — School of Computer Science, Ariel University*
+
+## Overview
+
+Most Parameter-Efficient Fine-Tuning (PEFT) methods reduce trainable parameter counts, yet still pay near-full training compute per step and require long schedules to converge. **Circuit Fine-Tuning (CFT)** reduces total training compute by cutting the number of training steps needed: before any task head is trained, CFT uses node-level attribution (**EAP-IG** against an untrained near-zero linear probe) to identify a parameter-budgeted **adaptation circuit** of attention heads and MLP blocks, then fine-tunes only those pretrained weights in place with AdamW and a cosine schedule. CFT adds zero extra parameters, requires no learning-rate warmup, leaves the inference graph completely unchanged, and reaches peak accuracy in roughly **1.1×–3.6× fewer FLOPs** and **1.6×–3.8× less wall-clock time** than existing PEFT baselines.
+This branch holds the CFT code: training plus the data setup for these settings.
 
 | setting | backbone (`--backbone`) | script | epochs | hyperparameters | output |
 |---|---|---|---|---|---|
